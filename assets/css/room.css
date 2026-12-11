@@ -1,0 +1,385 @@
+/* ---------------------------------------------------------------
+   Kruhová místnost.
+   Divák stojí uprostřed ve tmě. Třináct témat stojí kolem dokola
+   jako desky. Otáčením se k jednomu z nich přijde blíž, ostatní
+   zůstanou v temnotě. Jediná světlá plocha na celém webu je karta
+   s pomocí.
+   --------------------------------------------------------------- */
+
+:root {
+  --bg: #080d09;
+  --bg-deep: #030504;
+  --text: #e4e7dd;
+  --dim: #8d9b8f;
+  --warm: #efe9c4;
+  --warm-ink: #0a1109;
+  --rule: rgba(228, 231, 221, .14);
+
+  --R: 520px;            /* poloměr místnosti, dopočítá skript */
+  --step: 27.6923deg;    /* 360 / 13, dopočítá skript */
+  --plate-w: 240px;
+  --plate-h: 320px;
+  --rot: 0deg;           /* natočení místnosti */
+  --gutter: clamp(1.25rem, 4vw, 3rem);
+}
+
+* { box-sizing: border-box; }
+
+html, body { height: 100%; }
+
+body {
+  margin: 0;
+  background: var(--bg-deep);
+  color: var(--text);
+  font-family: var(--font-text);
+  font-size: clamp(1rem, .96rem + .2vw, 1.0625rem);
+  line-height: 1.6;
+  caret-color: var(--warm);
+  overflow: hidden;
+  -webkit-font-smoothing: antialiased;
+  overscroll-behavior: none;
+}
+
+::selection { background: var(--warm); color: var(--warm-ink); }
+a { color: inherit; text-underline-offset: .22em; }
+:focus-visible { outline: 2px solid var(--warm); outline-offset: 4px; }
+
+/* --- scéna ------------------------------------------------------- */
+
+.room {
+  position: fixed;
+  inset: 0;
+  perspective: 1800px;
+  perspective-origin: 50% 40%;
+  background:
+    radial-gradient(120% 90% at 50% 58%, #0e1710 0%, var(--bg) 42%, var(--bg-deep) 100%);
+  touch-action: none;
+  cursor: grab;
+}
+.room.is-dragging { cursor: grabbing; }
+@media (max-width: 40rem) { .room { perspective: 1200px; } }
+
+.stage {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 0;
+  height: 0;
+  transform-style: preserve-3d;
+  transform: rotateX(11deg) rotateY(var(--rot));
+}
+
+/* podlaha: kruh v perspektivě, aby bylo poznat, že je to místnost */
+.floor {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: calc(var(--R) * 3.2);
+  height: calc(var(--R) * 3.2);
+  margin: calc(var(--R) * -1.6) 0 0 calc(var(--R) * -1.6);
+  border-radius: 50%;
+  transform: rotateX(90deg) translateZ(calc(var(--plate-h) * -.56));
+  background: radial-gradient(circle at 50% 50%,
+      rgba(150, 178, 155, .11) 0%,
+      rgba(150, 178, 155, .06) 30%,
+      rgba(150, 178, 155, .022) 52%,
+      transparent 76%);
+}
+
+/* světlo, ve kterém divák stojí: drží se vždycky vpředu */
+.spot {
+  position: absolute;
+  left: 50%;
+  top: 58%;
+  width: min(900px, 80vw);
+  height: 34vh;
+  transform: translateX(-50%);
+  pointer-events: none;
+  background: radial-gradient(50% 50% at 50% 30%,
+    rgba(239, 233, 196, .10) 0%,
+    rgba(239, 233, 196, .035) 45%,
+    transparent 72%);
+}
+
+/* --- desky s tématy ----------------------------------------------- */
+
+.ring {
+  position: absolute;
+  left: 0;
+  top: 0;
+  transform-style: preserve-3d;
+}
+
+.plate {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: var(--plate-w);
+  height: var(--plate-h);
+  margin: calc(var(--plate-h) * -.5) 0 0 calc(var(--plate-w) * -.5);
+  transform: rotateY(calc(var(--i) * var(--step))) translateZ(var(--R));
+  display: flex;
+  align-items: flex-end;
+  padding: clamp(.6rem, 1.6vw, 1.25rem);
+  border: 1px solid rgba(228, 231, 221, .14);
+  border-radius: 0;
+  backface-visibility: hidden;
+  background: linear-gradient(180deg, rgba(228, 231, 221, .05), rgba(228, 231, 221, .015) 62%, transparent);
+  color: var(--text);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  opacity: var(--lit-o, .12);
+  filter: blur(var(--lit-b, 3px));
+  transition: opacity .25s ease-out, filter .25s ease-out, border-color .25s ease-out;
+}
+.plate:hover { border-color: rgba(239, 233, 196, .4); }
+.plate.is-front {
+  border-color: rgba(239, 233, 196, .55);
+  background:
+    linear-gradient(180deg, rgba(228, 231, 221, .06), rgba(228, 231, 221, .02) 55%, transparent),
+    radial-gradient(120% 55% at 50% 118%, rgba(239, 233, 196, .14), transparent 70%);
+}
+
+.plate .nazev {
+  font-family: var(--font-display);
+  font-variation-settings: "CNTR" 0, "ital" 0;
+  font-weight: 700;
+  font-size: clamp(1.0625rem, .75rem + 1.2vw, 2.25rem);
+  line-height: .95;
+  letter-spacing: -.005em;
+}
+.plate.is-prazdna .nazev { font-weight: 200; color: var(--dim); }
+
+/* --- hlavička a nápověda ------------------------------------------- */
+
+.bar {
+  position: fixed;
+  inset: 0 0 auto 0;
+  z-index: 3;
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: var(--gutter);
+  pointer-events: none;
+}
+.bar > * { pointer-events: auto; }
+.sitemark {
+  font-family: var(--font-display);
+  font-variation-settings: "CNTR" 0, "ital" 0;
+  font-weight: 900;
+  font-size: 1.375rem;
+  line-height: 1;
+}
+.hud-vlevo { display: flex; flex-wrap: wrap; gap: 1.25rem; pointer-events: auto; }
+.odkaz {
+  font: inherit;
+  font-size: .9375rem;
+  color: var(--text);
+  background: none;
+  border: 1px solid var(--rule);
+  padding: .4rem .85rem;
+  cursor: pointer;
+  transition: background-color .18s ease-out, color .18s ease-out, border-color .18s ease-out;
+}
+.odkaz:hover { border-color: rgba(228, 231, 221, .45); }
+.odkaz-pomoc { color: var(--warm); border-color: rgba(239, 233, 196, .35); }
+.odkaz-pomoc:hover { background: var(--warm); color: var(--warm-ink); border-color: var(--warm); }
+
+.hud {
+  position: fixed;
+  inset: auto 0 0 0;
+  z-index: 3;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: var(--gutter);
+  pointer-events: none;
+  font-size: .875rem;
+  color: var(--dim);
+}
+.hud .pozice { font-variant-numeric: tabular-nums; }
+.hud .vstup {
+  pointer-events: auto;
+  font: inherit;
+  font-size: .9375rem;
+  color: var(--text);
+  background: none;
+  border: 0;
+  border-bottom: 1px solid var(--rule);
+  padding: .15rem 0;
+  cursor: pointer;
+}
+.hud .vstup:hover { border-bottom-color: var(--warm); }
+
+/* --- karta tématu --------------------------------------------------- */
+
+dialog.karta {
+  width: min(46rem, calc(100vw - 2 * var(--gutter)));
+  max-height: calc(100vh - 2 * var(--gutter));
+  margin: auto;
+  padding: 0;
+  border: 1px solid var(--rule);
+  background: #0b110c;
+  color: var(--text);
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+dialog.karta::backdrop { background: rgba(3, 5, 4, .82); }
+.karta-telo { padding: clamp(1.75rem, 4vw, 3.5rem); }
+.karta h2 {
+  font-family: var(--font-display);
+  font-variation-settings: "CNTR" 0, "ital" 0;
+  font-weight: 800;
+  font-size: clamp(2.25rem, 6vw, 4.5rem);
+  line-height: .88;
+  letter-spacing: -.01em;
+  margin: 0 0 1.5rem;
+}
+.karta h3 {
+  font-family: var(--font-display);
+  font-variation-settings: "CNTR" 0, "ital" 0;
+  font-weight: 700;
+  font-size: clamp(1.5rem, 3vw, 2rem);
+  line-height: 1;
+  margin: 2.25rem 0 1rem;
+}
+.karta p { margin: 0 0 1em; max-width: 36em; }
+.karta p:last-child { margin-bottom: 0; }
+.karta ul { margin: 0 0 1em; padding: 0; list-style: none; max-width: 36em; }
+.karta li { padding: .4rem 0; border-top: 1px solid rgba(228, 231, 221, .07); }
+.karta li:first-child { border-top: 0; }
+.karta .veta {
+  font-family: var(--font-display);
+  font-variation-settings: "CNTR" 100, "ital" 0;
+  font-weight: 300;
+  font-size: clamp(1.625rem, 4vw, 2.75rem);
+  line-height: 1.02;
+  letter-spacing: -.005em;
+  max-width: 17em;
+  margin: 0 0 1.25rem;
+}
+.karta .perex { font-size: 1.125rem; max-width: 26em; color: var(--dim); }
+.karta .klic {
+  font-size: clamp(1.0625rem, 1rem + .4vw, 1.25rem);
+  font-weight: 500;
+  max-width: 30em;
+  margin-bottom: 1.4em;
+}
+.karta .kroky li { padding: .85rem 0; }
+.karta .kroky b { font-weight: 600; }
+.karta .otazka {
+  font-family: var(--font-display);
+  font-variation-settings: "CNTR" 0, "ital" 0;
+  font-weight: 500;
+  font-size: clamp(1.5rem, 3.4vw, 2.25rem);
+  line-height: 1.05;
+  max-width: 20em;
+  margin-bottom: .75rem;
+}
+.karta .pozn { color: var(--dim); max-width: 34em; }
+
+/* číslo na kartě s pomocí */
+.pomoc .cislo {
+  display: inline-block;
+  font-family: var(--font-display);
+  font-variation-settings: "CNTR" 0, "ital" 0;
+  font-weight: 800;
+  font-size: clamp(4rem, 14vw, 9rem);
+  line-height: .85;
+  letter-spacing: .01em;
+  text-decoration: none;
+  margin: .5rem 0 1.5rem;
+}
+.pomoc .cislo:hover { text-decoration: underline; text-decoration-thickness: 3px; }
+.pomoc p { max-width: 30em; }
+
+.karta-zavrit {
+  position: sticky;
+  top: 0;
+  float: right;
+  margin: .75rem .75rem 0 0;
+  font: inherit;
+  font-size: .875rem;
+  color: var(--dim);
+  background: #0b110c;
+  border: 1px solid var(--rule);
+  padding: .35rem .7rem;
+  cursor: pointer;
+}
+.karta-zavrit:hover { color: var(--text); border-color: var(--warm); }
+
+/* --- karta s pomocí: jediná světlá plocha ----------------------------- */
+
+dialog.pomoc { background: var(--warm); color: var(--warm-ink); border-color: var(--warm); }
+dialog.pomoc ::selection { background: var(--warm-ink); color: var(--warm); }
+.pomoc h2 { font-weight: 400; }
+.pomoc .karta-zavrit { background: var(--warm); color: var(--warm-ink); border-color: rgba(10, 17, 9, .25); }
+.pomoc :focus-visible { outline-color: var(--warm-ink); }
+
+/* --- seznam témat pro ty, kdo místnost obcházet nechtějí -------------- */
+
+dialog.seznam ol { margin: 0; padding: 0; list-style: none; counter-reset: t; }
+dialog.seznam li { border-top: 1px solid var(--rule); }
+dialog.seznam li button {
+  width: 100%;
+  display: flex;
+  gap: 1.25rem;
+  align-items: baseline;
+  font: inherit;
+  text-align: left;
+  color: var(--text);
+  background: none;
+  border: 0;
+  padding: .9rem 0;
+  cursor: pointer;
+}
+dialog.seznam li button:hover { color: var(--warm); }
+dialog.seznam .n { color: var(--dim); font-variant-numeric: tabular-nums; min-width: 2ch; }
+dialog.seznam .nazev-radku {
+  font-family: var(--font-display);
+  font-variation-settings: "CNTR" 0, "ital" 0;
+  font-weight: 600;
+  font-size: 1.5rem;
+  line-height: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .plate { transition: none; }
+}
+
+.skryto { display: none; }
+
+/* Bez JavaScriptu se místnost neotočí, obsah ale zůstane čitelný. */
+.obsah {
+  position: relative;
+  z-index: 4;
+  max-width: 46rem;
+  margin: 0 auto;
+  padding: 7rem var(--gutter) 6rem;
+  background: var(--bg-deep);
+}
+.obsah[hidden] { display: none; }
+.obsah article + article { margin-top: 5rem; border-top: 1px solid var(--rule); padding-top: 3rem; }
+.obsah h2 {
+  font-family: var(--font-display);
+  font-variation-settings: "CNTR" 0, "ital" 0;
+  font-weight: 800;
+  font-size: clamp(2.25rem, 6vw, 4rem);
+  line-height: .9;
+  margin: 0 0 1.25rem;
+}
+.obsah h3 {
+  font-family: var(--font-display);
+  font-variation-settings: "CNTR" 0, "ital" 0;
+  font-weight: 700;
+  font-size: 1.75rem;
+  line-height: 1;
+  margin: 2.25rem 0 1rem;
+}
+.obsah p { max-width: 36em; margin: 0 0 1em; }
+.obsah ul { padding: 0; list-style: none; max-width: 36em; }
+.obsah li { padding: .5rem 0; border-top: 1px solid rgba(228, 231, 221, .07); }
+body:has(.obsah:not([hidden])) { overflow: auto; }

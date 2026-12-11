@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Thunder — typografický test</title>
+<link rel="stylesheet" href="assets/css/fonts.css">
+<style>
+  :root {
+    --ink: #1a1d17;
+    --paper: #d9dad2;
+    --rule: rgba(26, 29, 23, .18);
+    --mute: #6f7369;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: var(--font-text);
+    font-size: 16px;
+    -webkit-font-smoothing: antialiased;
+  }
+  .wrap { max-width: 1100px; margin: 0 auto; padding: 4rem 1.5rem 8rem; }
+  .meta { display: flex; flex-wrap: wrap; gap: 1.5rem; font-size: .8125rem; color: var(--mute); }
+  .meta b { color: var(--ink); font-weight: 500; }
+  h1 {
+    font-size: clamp(5rem, 22vw, 16rem);
+    font-weight: 900;
+    line-height: .78;
+    margin: 0 0 1.25rem;
+    letter-spacing: -.01em;
+  }
+  section { border-top: 1px solid var(--rule); margin-top: 3.5rem; padding-top: 1.25rem; }
+  h2 {
+    font-family: var(--font-text);
+    font-size: .8125rem;
+    font-weight: 500;
+    letter-spacing: .04em;
+    color: var(--mute);
+    margin: 0 0 1.5rem;
+  }
+  .row {
+    display: grid;
+    grid-template-columns: 4.5rem 1fr;
+    gap: 1rem;
+    align-items: baseline;
+    padding: .35rem 0;
+  }
+  .row + .row { border-top: 1px solid rgba(26, 29, 23, .07); }
+  .row code { font-size: .75rem; color: var(--mute); font-family: ui-monospace, monospace; }
+  .s {
+    font-family: var(--font-display);
+    font-variation-settings: "CNTR" var(--thunder-cntr), "ital" var(--thunder-slant);
+    font-size: clamp(2.5rem, 7vw, 4.5rem);
+    line-height: .95;
+  }
+  .duo { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 2rem; }
+  .duo .s { font-size: clamp(3rem, 9vw, 6rem); font-weight: 700; line-height: .9; }
+  .glyphs {
+    font-family: var(--font-display);
+    font-variation-settings: "CNTR" var(--thunder-cntr), "ital" var(--thunder-slant);
+    font-weight: 500;
+    font-size: clamp(1.75rem, 4.2vw, 2.75rem);
+    line-height: 1.25;
+    word-spacing: .15em;
+    margin: 0 0 .75rem;
+  }
+  .scale p { margin: 0 0 .5rem; font-family: var(--font-display);
+    font-variation-settings: "CNTR" var(--thunder-cntr), "ital" var(--thunder-slant);
+    line-height: .95; font-weight: 800; }
+  .body-test { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 2.5rem; }
+  .body-test > div > p:first-child { font-size: .75rem; color: var(--mute); margin: 0 0 .75rem; font-family: var(--font-text); }
+  .in-thunder {
+    font-family: var(--font-display);
+    font-variation-settings: "CNTR" var(--thunder-cntr), "ital" var(--thunder-slant);
+    font-size: 1.25rem; line-height: 1.45; margin: 0; max-width: 34em;
+  }
+  .in-inter { font-size: 1.0625rem; line-height: 1.65; margin: 0; max-width: 34em; }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <h1>Thunder</h1>
+  <div class="meta">
+    <span><b>1 soubor</b> · Thunder-VF.woff2 · 44 kB</span>
+    <span><b>wght</b> 100–900</span>
+    <span><b>CNTR</b> 0–100</span>
+    <span><b>ital</b> 0–14°</span>
+    <span><b>Čeština</b> kompletní</span>
+  </div>
+
+  <section>
+    <h2>Váha (wght) — jedna osa místo 18 souborů</h2>
+    <div class="row"><code>100</code><div class="s" style="font-weight:100">Depresivní porucha</div></div>
+    <div class="row"><code>200</code><div class="s" style="font-weight:200">Depresivní porucha</div></div>
+    <div class="row"><code>300</code><div class="s" style="font-weight:300">Depresivní porucha</div></div>
+    <div class="row"><code>400</code><div class="s" style="font-weight:400">Depresivní porucha</div></div>
+    <div class="row"><code>500</code><div class="s" style="font-weight:500">Depresivní porucha</div></div>
+    <div class="row"><code>600</code><div class="s" style="font-weight:600">Depresivní porucha</div></div>
+    <div class="row"><code>700</code><div class="s" style="font-weight:700">Depresivní porucha</div></div>
+    <div class="row"><code>800</code><div class="s" style="font-weight:800">Depresivní porucha</div></div>
+    <div class="row"><code>900</code><div class="s" style="font-weight:900">Depresivní porucha</div></div>
+  </section>
+
+  <section>
+    <h2>Kontrast (CNTR) — v původním balíku řezy LC a HC</h2>
+    <div class="duo">
+      <div><div class="s" style="--thunder-cntr:0">Únava<br>v těle</div><p style="font-size:.75rem;color:var(--mute)">CNTR 0 — LC, plnější a tišší</p></div>
+      <div><div class="s" style="--thunder-cntr:100">Únava<br>v těle</div><p style="font-size:.75rem;color:var(--mute)">CNTR 100 — HC, ostřejší, víc „plakát“</p></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Sklon (ital) — 0 až 14 stupňů</h2>
+    <div class="duo">
+      <div><div class="s" style="--thunder-slant:0">Ráno</div><p style="font-size:.75rem;color:var(--mute)">ital 0</p></div>
+      <div><div class="s" style="--thunder-slant:7">Ráno</div><p style="font-size:.75rem;color:var(--mute)">ital 7</p></div>
+      <div><div class="s" style="--thunder-slant:14">Ráno</div><p style="font-size:.75rem;color:var(--mute)">ital 14</p></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Diakritika a znaky</h2>
+    <p class="glyphs">ÁČĎÉĚÍŇÓŘŠŤÚŮÝŽ</p>
+    <p class="glyphs">áčďéěíňóřšťúůýž</p>
+    <p class="glyphs">0123456789 % ‰ € „česky“ – — … ? !</p>
+    <p class="glyphs" style="font-weight:800">Příliš žluťoučký kůň úpěl ďábelské ódy</p>
+  </section>
+
+  <section class="scale">
+    <h2>Velikosti — kde font funguje</h2>
+    <p style="font-size:clamp(4rem,14vw,11rem);font-weight:900">Mlčení</p>
+    <p style="font-size:clamp(2.5rem,7vw,5rem);font-weight:700">Deprese není slabost</p>
+    <p style="font-size:1.75rem;font-weight:600">Co dělat, když to nejde zvládnout sám</p>
+    <p style="font-size:1.125rem;font-weight:500">Na malých velikostech se úzké tahy slévají.</p>
+  </section>
+
+  <section>
+    <h2>Proč na běžný text potřebujeme druhý font</h2>
+    <div class="body-test">
+      <div>
+        <p>Thunder, 20 px</p>
+        <p class="in-thunder">Depresivní porucha mění, jak funguje mozek, tělo i celý den. Není to povahová vlastnost ani nedostatek vůle. Je to nemoc, která se dá léčit — a čím dřív se začne, tím lépe.</p>
+      </div>
+      <div>
+        <p>Inter, 17 px</p>
+        <p class="in-inter">Depresivní porucha mění, jak funguje mozek, tělo i celý den. Není to povahová vlastnost ani nedostatek vůle. Je to nemoc, která se dá léčit — a čím dřív se začne, tím lépe.</p>
+      </div>
+    </div>
+  </section>
+
+</div>
+</body>
+</html>

@@ -1,0 +1,480 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Začarovaný kruh</title>
+<meta name="description" content="Deprese zevnitř a zvenku. Sedmnáct témat stojí v kruhu, chodí se k nim ve tmě.">
+<meta name="theme-color" content="#080d09">
+<link rel="preload" as="font" type="font/woff2" href="assets/fonts/Thunder-VF.woff2" crossorigin>
+<link rel="stylesheet" href="assets/css/fonts.css">
+<link rel="stylesheet" href="assets/css/room.css">
+</head>
+<body>
+
+<header class="bar">
+  <span class="sitemark">Začarovaný kruh</span>
+  <button class="odkaz odkaz-pomoc" type="button" data-otevri="pomoc">Pomoc teď</button>
+</header>
+
+<div class="room" id="room">
+  <div class="stage" id="stage">
+    <div class="floor" aria-hidden="true"></div>
+    <div class="ring" id="ring" role="group" aria-label="Témata v kruhu"></div>
+  </div>
+  <div class="spot" aria-hidden="true"></div>
+</div>
+
+<div class="hud">
+  <span class="hud-vlevo">
+    <button class="vstup" type="button" data-otevri="seznam">Seznam témat</button>
+    <button class="vstup" type="button" data-otevri="o-projektu">O projektu</button>
+  </span>
+  <span class="pozice" id="pozice"></span>
+</div>
+
+<dialog class="karta" id="karta">
+  <button class="karta-zavrit" type="button" data-zavri>Zavřít</button>
+  <div class="karta-telo" id="karta-telo"></div>
+</dialog>
+
+<dialog class="karta" id="o-projektu">
+  <button class="karta-zavrit" type="button" data-zavri>Zavřít</button>
+  <div class="karta-telo">
+    <h2>Začarovaný kruh</h2>
+    <p class="veta">Deprese zevnitř a zvenku.</p>
+      <h3>Chci pomoct sobě. A možná i někomu dalšímu.</h3>
+      <p>Když dělám něco užitečného, přemýšlí se mi líp a deprese na chvíli ustupuje. Tahle práce je pro mě způsob, jak se v sobě vyznat.</p>
+      <p>Lidem, kteří depresi nezažili, chci přiblížit, jaké to je zevnitř. A lidem, kteří ji znají, ukázat, že v tom nejsou sami.</p>
+      <h3>Zevnitř je kruh past. Shora je to cesta kolem středu.</h3>
+      <p>Jung v letech 1913 až 1918 procházel hlubokou osobní krizí. V té době si kreslil mandaly a vnímal je jako obrazy svého vnitřního stavu. Mandala se pro něj stala symbolem hledání středu a postupného zrání. Nejde o přímou cestu vpřed: někdy se k témuž místu vracíme, ale pokaždé z trochu jiné perspektivy.</p>
+      <p>Psycholog Peter Lewinsohn popsal jeden z mechanismů, který může depresi udržovat: ubývá příjemných a posilujících činností, člověk se začne stahovat a příležitostí k pozitivním zkušenostem je ještě méně. Behaviorální aktivace se pokouší tenhle kruh postupně obracet – malými, konkrétními kroky.</p>
+      <h3>Od sebe. Od času. Od lidí.</h3>
+      <p>Všechna témata se nějak dotýkají ztráty spojení – se sebou, s časem nebo s ostatními. Aaron Beck popsal takzvanou kognitivní triádu: v depresi se může zhoršit pohled na sebe, na svět i na budoucnost.</p>
+  </div>
+</dialog>
+
+<dialog class="karta pomoc" id="pomoc">
+  <button class="karta-zavrit" type="button" data-zavri>Zavřít</button>
+  <div class="karta-telo">
+    <h2>Když je to těžké, zavolej.</h2>
+    <a class="cislo" href="tel:116123">116 123</a>
+    <p>Linka první psychické pomoci pro dospělé. Nonstop a zdarma.</p>
+    <p>Linka bezpečí pro děti, mladé lidi a studující do 26 let: <a href="tel:116111">116 111</a>.
+       Při bezprostředním ohrožení života volej <a href="tel:155">155</a> nebo <a href="tel:112">112</a>.</p>
+  </div>
+</dialog>
+
+<dialog class="karta seznam" id="seznam">
+  <button class="karta-zavrit" type="button" data-zavri>Zavřít</button>
+  <div class="karta-telo">
+    <h2>Témata</h2>
+    <ol id="seznam-temat"></ol>
+  </div>
+</dialog>
+
+<!-- Obsah karet. Jedno téma, jeden článek. Název desky se bere z data-nazev.
+     Bez JavaScriptu se tahle část zobrazí jako obyčejná stránka. -->
+<div class="obsah" id="obsah">
+    <article data-nazev="Ruminace">
+      <h2>Ruminace</h2>
+      <p class="veta">Chtěl bych to prožít znovu. Tentokrát zdravý.</p>
+      <p class="perex">Vrací se mi to, co nevyšlo, a zároveň si představuju, co dalšího by se mohlo pokazit.</p>
+      <h3>Zevnitř</h3>
+      <p>Přichází skoro kdykoli, když mě nic nerozptyluje. Doma ji mám v hlavě skoro pořád, hlavně když mám špatnou náladu. Lituju toho, co se stalo, a vracím se k otázkám: Proč zrovna já? Proč to nemohlo vyjít? Nejčastěji se vracím k rozchodu. Hodili jsme se k sobě a měli jsme se rádi, ale deprese byla překážka, přes kterou jsme se nedokázali dostat. Představuju si, jaké by to bylo, kdybych ten vztah mohl prožít znovu jako zdravý člověk. A také jaké by to bylo, kdyby mě lidé viděli takového, jaký doopravdy jsem, a já tak mohl žít.</p>
+      <p>K tomu si hlava domýšlí špatné scénáře – věci, které se ještě nestaly. Někdy to trvá chvíli, jindy mnohem déle. Pomůže mi, když se z toho vyspím nebo vybrečím. Někdy se tomu snažím uniknout alkoholem nebo jinými látkami.</p>
+      <p>Navenek jen odpočívám doma. Uvnitř ale znovu a znovu prožívám vztah, který už skončil.</p>
+      <h3>Co to je</h3>
+      <p class="klic">Otázka „proč“ ji často živí. Otázky „jak“ a „co teď“ mohou pomoct přerušit její smyčku.</p>
+      <p>Ruminace doslova znamená přežvykování. Mysl se vrací ke stejným myšlenkám a otázkám a znovu je rozebírá. Může působit jako řešení problému, ale často jen opakuje jeho různé podoby, aniž by vedla k dalšímu kroku.</p>
+      <p>Výzkum Susan Nolen-Hoeksemové a dalších ukazuje, že ruminativní způsob reagování na smutek souvisí s déletrvajícími a intenzivnějšími depresivními příznaky. Ruminaci mohou spouštět nálada, místo, situace nebo denní doba. Proto ji většinou nejde jednoduše vypnout pouhým rozhodnutím.</p>
+      <p>Může vytvářet pocit, že se člověk dobrává hlubšího pochopení, ale zároveň zhoršovat schopnost hledat konkrétní řešení (Lyubomirsky). Edward Watkins upozorňuje na rozdíl mezi abstraktním přemítáním typu „proč se mi to děje“ a konkrétním přemýšlením „co přesně můžu udělat teď“.</p>
+      <p>Eli Somer v roce 2002 popsal takzvané maladaptivní snění: intenzivní fantazijní příběhy a scény, do kterých se člověk může ponořit na dlouhou dobu a ze kterých se mu obtížně vrací. Zatím nejde o samostatnou oficiální diagnózu. Výzkum zkoumá jeho souvislosti například s úzkostí, depresí a dalšími obtížemi. S ruminací se může prolínat, ale nejde o totéž.</p>
+      <h3>Co můžu zkusit</h3>
+      <ul class="kroky">
+        <li><b>Přepnout z proč na jak.</b> Místo „proč se mi to děje“ se zeptat „co by teď pomohlo aspoň o pět procent“.</li>
+        <li><b>Pojmenovat to.</b> Říct si „teď ruminuju“. Může mi to vytvořit malý odstup: nejsem ta myšlenka, jen si všímám, že se právě objevila.</li>
+        <li><b>Jít do těla.</b> Pohyb, studená voda, práce rukama. Ruminace žije v abstrakci, tělo je vždycky konkrétní.</li>
+      </ul>
+      <h3>Kdo je mi blízko</h3>
+      <p class="otazka">„Co by ti teď pomohlo?“</p>
+      <p class="pozn">„Přestaň nad tím přemýšlet“ nepomůže. Kdyby to šlo, dávno bych to udělal.</p>
+    </article>
+
+    <article data-nazev="Nemám se rád">
+      <h2>Nemám se rád</h2>
+      <p class="veta">Proč bych se snažil?</p>
+      <p class="perex">Z odsuzování se stala lhostejnost.</p>
+      <h3>Zevnitř</h3>
+      <p>Dřív jsem se pozoroval zvenku a soudil. Teď už se neřeším. Jenže s tím zmizela i chuť se v čemkoli snažit, být v něčem dobrý, nějak se projevit. Proč bych to dělal. Přitom nejcennější je pro mě vědět, že dělám, co umím nejlíp. Právě to mi deprese bere.</p>
+      <p>Navenek to může působit jako lenost nebo nezájem.</p>
+      <h3>Co to je</h3>
+      <p class="klic">Pozorovatel vidí přesně. Jen se dívá jako soudce.</p>
+      <p>Když je prožívání nesnesitelné, může se člověk začít pozorovat z odstupu. Ten odstup někdy pomáhá, jindy se z něj stane soudní síň: jsem slabý, líný, k ničemu. Taková sebekritika může bolest ještě prohlubovat.</p>
+      <p>Paul Gilbert popisuje, že silná sebekritika může aktivovat systémy spojené s ohrožením a stresem. Člověk se tak může cítit, jako by byl pod útokem – i když ten hlas přichází zevnitř.</p>
+      <p>Dlouhodobá zkušenost, že vlastní snaha nic nemění, může vést k bezmoci a rezignaci. Martin Seligman tento mechanismus popsal jako naučenou bezmoc. Není to jednoduché vysvětlení deprese ani důkaz lenosti – může jít o jeden z procesů, které člověku ztěžují začít jednat.</p>
+      <h3>Co můžu zkusit</h3>
+      <ul class="kroky">
+        <li><b>Mluvit o sobě jako o kamarádovi.</b> Nelhat si, jen změnit tón.</li>
+        <li><b>Oddělit čin od sebe.</b> „Tohle se nepovedlo“ je něco jiného než „jsem k ničemu“.</li>
+        <li><b>Z pozorovatele udělat svědka.</b> Vidí totéž, jen nevynáší rozsudek. Řekl by: vidím tě, je to těžké, jsem tu.</li>
+      </ul>
+      <h3>Kdo je mi blízko</h3>
+      <p class="otazka">„Jsem rád, že jsi dneska přišel.“</p>
+      <p class="pozn">„Měl by ses mít víc rád“ zní jako další úkol, ve kterém můžu selhat.</p>
+    </article>
+
+    <article data-nazev="Ego">
+      <h2>Ego</h2>
+      <p class="veta">Vnímám jen sebe. Dřív jsem byl opak.</p>
+      <p class="perex">Deprese může stáhnout pozornost téměř výhradně k vlastní bolesti. Zvenku to pak může vypadat jako sobectví.</p>
+      <h3>Zevnitř</h3>
+      <p>Často jsem tak uzavřený do sebe, že vnímám jen sebe a co se děje kolem, neřeším. Je to sobecké a vím to. Dřív jsem byl úplný opak.</p>
+      <p>Lidé kolem mohou mít pocit, že mě jejich život nezajímá. Nevidí, kolik pozornosti si bere moje vlastní bolest.</p>
+      <h3>Co to je</h3>
+      <p class="klic">Místnost bez oken.</p>
+      <p>I věta „jsem ten nejhorší“ se pořád točí kolem „já“. Neznamená to, že je člověk skutečně sobecký. Bolest může zabrat tolik pozornosti, že na svět kolem nezbývá prostor. Člověk se pak neustále hlídá, hodnotí a srovnává.</p>
+      <p>V Jungově psychologii je ego středem vědomí, zatímco pojem bytostného Já označuje širší celek psychiky. Je to psychologický a symbolický rámec, ne anatomická část mozku ani univerzálně přijímané vědecké vysvětlení deprese. V tomhle textu mi pomáhá pojmenovat pocit odpojení od něčeho hlubšího v sobě.</p>
+      <p>Dacher Keltner zkoumal úžas. Hory, hudba nebo noční obloha vytvoří zážitek „malého já“: člověk se cítí menší a zároveň víc propojený s ostatními.</p>
+      <h3>Co můžu zkusit</h3>
+      <ul class="kroky">
+        <li><b>Hledat něco většího, než jsem já.</b> Hory, noční obloha, hudba. Úžas ego na chvíli zmenší.</li>
+        <li><b>Ponořit se do něčeho mimo sebe.</b> Focení, práce rukama, péče o někoho.</li>
+        <li><b>Přispět v malém.</b> Pomoct někomu s něčím, co umím. Adler zdůrazňoval význam sounáležitosti a přínosu pro druhé.</li>
+      </ul>
+      <h3>Kdo je mi blízko</h3>
+      <p class="otazka">„Pomůžeš mi s tímhle? Ty tomu rozumíš.“</p>
+      <p class="pozn">„Myslíš jen na sebe“ mě zavře ještě víc.</p>
+    </article>
+
+    <article data-nazev="Sebelítost">
+      <h2>Sebelítost</h2>
+      <p class="veta">Proč zrovna já?</p>
+      <p class="perex">Když už nemám sílu, zbude lítost.</p>
+      <h3>Zevnitř</h3>
+      <p>Přichází, když jsem unavený a už nemůžu. Proč zrovna já, proč to nemohlo vyjít. Utápím se v tom. A sebelítost mě pak stahuje zpátky, i když vím, co by pomohlo. Kruh se točí dál.</p>
+      <p>Zvenku to může vypadat jako stěžování. Je to spíš únava, která už nemá kam jít.</p>
+      <h3>Co to je</h3>
+      <p class="klic">Truchlení pojmenovává ztrátu. Sebelítost se může zaseknout v otázce „proč právě já“.</p>
+      <p>Potřeba uznat vlastní bolest je oprávněná. Někdy se ale člověk zasekne u „proč zrovna já“ a nedostane se k otázce „co teď potřebuju“. Pak se může přidat stud za to, že se lituje, a tím se kruh dál utahuje. Ne každé truchlení nebo vyjádření bolesti je ale sebelítost.</p>
+      <p>Kristin Neffová popisuje soucit se sebou prostřednictvím tří složek: laskavosti k sobě, vědomí společného lidství a všímavosti. Tenhle přístup nepopírá bolest, ale pomáhá ji vnímat bez odsuzování a bez pocitu, že jsem v ní úplně sám.</p>
+      <p>Jungovi se připisuje myšlenka, že neuróza může být náhražkou oprávněného utrpení. V tomhle kontextu ji chápu jako připomínku, že někdy potřebuju přestat bojovat s tím, že mě něco bolí, a dovolit si oplakat, co mi deprese vzala: čas, vztahy, plány i určitou verzi sebe.</p>
+      <h3>Co můžu zkusit</h3>
+      <ul class="kroky">
+        <li><b>Pojmenovat, co jsem ztratil.</b> Čas, energii, verzi sebe. Truchlení začíná seznamem.</li>
+        <li><b>Udělat krátkou pauzu.</b> „Teď je mi těžko. Těžké chvíle patří k životu. Co teď potřebuju?“</li>
+        <li><b>Připomenout si společné lidství.</b> Neznamená to, že moje bolest není důležitá. Znamená to, že v bolesti nejsem jediný člověk na světě.</li>
+      </ul>
+      <h3>Kdo je mi blízko</h3>
+      <p class="otazka">„To je fakt těžký.“</p>
+      <p class="pozn">„Jiní to mají horší“ přidá jen stud.</p>
+    </article>
+
+    <article data-nazev="Stud">
+      <h2>Stud</h2>
+      <p class="veta">Nikdo neví, jak moc špatné to je.</p>
+      <p class="perex">Stud mě drží v mlčení, i před nejbližšími.</p>
+      <h3>Zevnitř</h3>
+      <p>Stydím se, že jsem slabý a že to nezvládám. Nedokážu vysvětlit, že na to mám a slabý nejsem, že je to projev deprese. Už nehraju, že je všechno v pořádku. Ale ani neříkám celou pravdu, a tak nikdo neví, jak moc špatné to je.</p>
+      <p>Co by se stalo, kdybych byl úplně sám sebou, nevím. Doufám, že by to bylo v pohodě. Ustál bych to, protože bych to cítil já sám a měl bych na to sebevědomí. To je pro mě nejcennější: vědět sám pro sebe, že dělám, co umím nejlíp, a že jsem sám sebou.</p>
+      <p>Zvenku to vypadá, že to zvládám líp, než to ve skutečnosti je.</p>
+      <h3>Co to je</h3>
+      <p class="klic">Nejbližší vidí verzi, kterou nechci, aby viděli.</p>
+      <p>Vina se obvykle vztahuje ke konkrétnímu jednání: „udělal jsem něco špatně“. Stud míří na celé já: „něco je špatně se mnou“. Výzkum June Tangneyové a dalších ukazuje, že stud a vina mají odlišné souvislosti s psychickými obtížemi; vztah studu k depresivním příznakům bývá v řadě studií výraznější. Neplatí to ale jako jednoduché pravidlo pro každého.</p>
+      <p>Donald Winnicott popsal koncept falešného já jako způsob přizpůsobení a ochrany, za kterým může zůstávat skrytější prožívání člověka. Paul Gilbert používá pojem vnější stud pro obavu z toho, jak mě vidí a hodnotí druzí. Jsou to odlišné koncepty, ale oba mi pomáhají popsat, proč někdy ukazuju okolí jen bezpečnou verzi sebe.</p>
+      <p>Brené Brownová zdůrazňuje, že stud sílí v tajemství, mlčení a odsuzování. Sdílení s někým, kdo dokáže reagovat bezpečně a s pochopením, může jeho sílu oslabit.</p>
+      <h3>Co můžu zkusit</h3>
+      <ul class="kroky">
+        <li><b>Říct to nahlas jednomu člověku.</b> Mlčení stud živí. Pochopení mu bere sílu.</li>
+        <li><b>Oddělit „udělal jsem“ od „jsem“.</b> Vina se týká činu a dá se napravit. Stud se týká celé osoby.</li>
+        <li><b>Připomenout si, že deprese není osobní selhání.</b> Není to něco, co bych si vybral nebo co bych měl zvládnout silou vůle.</li>
+      </ul>
+      <h3>Kdo je mi blízko</h3>
+      <p class="otazka">„Nemusíš nic vysvětlovat. Příště tě zase pozvu.“</p>
+      <p class="pozn">„Deprese není ostuda“ je myšlené dobře, ale stud se rozumem vypnout nedá.</p>
+    </article>
+
+    <article data-nazev="Zvyková energie">
+      <h2>Zvyková energie</h2>
+      <p class="veta">Vím, co by pomohlo. A jen o tom přemýšlím.</p>
+      <p class="perex">Staré koleje táhnou silněji než dobré úmysly.</p>
+      <h3>Zevnitř</h3>
+      <p>Zpátky mě stahuje sebelítost a špatný spánek. Chtěl bych meditovat, ale nikdy se k tomu nedokopu. O věcech, které by mi pomohly, jen přemýšlím.</p>
+      <p>Zvenku to může vypadat jednoduše: tak to prostě začni dělat. Jenže právě schopnost začít mi deprese bere.</p>
+      <h3>Co to je</h3>
+      <p class="klic">Zvyk se nemaže. Dá se přepsat.</p>
+      <p>Mozek automatizuje, co se opakuje: techniku, řízení auta i prožívání. Depresivní trasa vede od spouštěče přes myšlenku a pocit ke stažení, které původní myšlenku potvrdí.</p>
+      <p>Výzkum Wendy Woodové ukazuje, jak velkou část každodenního chování mohou v určitých podmínkách řídit návyky. Konkrétní odhady se liší podle toho, jak se zvyk měří. Staré návyky navíc mohou být odolné a ve stresu se znovu objevovat. Návrat ke starému vzorci proto nemusí znamenat selhání.</p>
+      <p>Thich Nhat Hanh vybízí, abychom si zvykovou energii nejprve všimli a neodsuzovali ji. Obrazně jí můžu říct: „Ahoj, znám tě.“ Neznamená to, že jsem se jí zbavil. Jen si vytvářím prostor, abych na ni nemusel automaticky reagovat.</p>
+      <h3>Co můžu zkusit</h3>
+      <ul class="kroky">
+        <li><b>Najít spouštěč.</b> Zvyk se mění na začátku. Uprostřed už je pozdě.</li>
+        <li><b>Přeučit techniku.</b> Stejný spouštěč, jiná první reakce. Jako ve sportu: chvíli to jde hůř a pod tlakem se stará technika vrací.</li>
+        <li><b>Změnit prostředí.</b> Jiná cesta, jiné místo, jiný čas. Zvyky drží na místech.</li>
+      </ul>
+      <h3>Kdo je mi blízko</h3>
+      <p class="otazka">„Půjdeme zítra v sedm zase ven?“</p>
+      <p class="pozn">„Zase?“ nepomůže.</p>
+    </article>
+
+    <article data-nazev="Autopilot">
+      <h2>Autopilot</h2>
+      <p class="veta">Mezi lidmi funguju. Doma se trápím.</p>
+      <p class="perex">Přítomný nejsem skoro nikdy. Jen když utíkám.</p>
+      <h3>Zevnitř</h3>
+      <p>Na autopilota jedu skoro pořád, když jsem mezi lidmi. Doma se pak trápím. Že nejsem přítomný, cítím nonstop. Přítomný se cítím, jen když jsem v úniku.</p>
+      <p>Lidi vidí, že normálně funguju. Nevidí, že u toho nejsem.</p>
+      <h3>Co to je</h3>
+      <p class="klic">Venku všechno funguje. Uvnitř nikdo není doma.</p>
+      <p>Autopilot má dvě podoby. Úsporný režim, kdy mozek dělá jen to nejnutnější. A odosobnění: člověk se dívá na vlastní život z dálky, jako na film.</p>
+      <p>Výzkum Killingswortha a Gilberta zjistil, že účastníkům jejich studie mysl často odbíhala od právě vykonávané činnosti a že takové bloudění souviselo s nižší momentální spokojeností. Neznamená to, že je každé zasnění škodlivé. V programu MBCT se pracuje také s rozpoznáváním automatického režimu a návratem k přítomnému okamžiku.</p>
+      <p>Erich Fromm varoval před člověkem, který se ve společnosti mění v pouhý automat. Flow, známé třeba ze sportu, může na první pohled působit automaticky, ale člověk je při něm naopak hluboce ponořený do činnosti.</p>
+      <h3>Co můžu zkusit</h3>
+      <ul class="kroky">
+        <li><b>Chvíle ručního řízení.</b> Jedna věc denně pomalu a celým tělem. Káva, sprcha, rozcvička.</li>
+        <li><b>Trénovat s hlavou.</b> Plná pozornost místo odbíhání. Flow znám, takže vím, jak chutná jeho opak.</li>
+        <li><b>Poděkovat autopilotovi.</b> Držel mě v chodu, když nic jiného nešlo. Vypínat ho nemusím.</li>
+      </ul>
+      <h3>Kdo je mi blízko</h3>
+      <p class="otazka">„Co bylo dneska nejtěžší?“</p>
+      <p class="pozn">„Vždyť funguješ normálně.“ Fungovat neznamená být v pořádku.</p>
+    </article>
+
+    <article data-nazev="Čas">
+      <h2>Čas</h2>
+      <p class="veta">Na budoucnost se vůbec nedívám.</p>
+      <p class="perex">Ležím, pospávám a dny splývají.</p>
+      <h3>Zevnitř</h3>
+      <p>Když jen ležím doma a nic nedělám, ztrácím přehled o čase. Spím různě, někdy hodně, někdy skoro vůbec, a dny se slévají do sebe. Na budoucnost se vůbec nedívám.</p>
+      <p>Když se mě někdo zeptá, co bude dál, nemám odpověď.</p>
+      <h3>Co to je</h3>
+      <p class="klic">Vnitřní hodiny stojí, vnější běží.</p>
+      <p>Dny splývají a budoucnost jako by neexistovala. Zároveň víš, že ostatní se posouvají a ty stojíš. Deprese navíc rozbíjí denní rytmus: spánek, chuť k jídlu a energii.</p>
+      <p>Eugène Minkowski popsal v roce 1933, že v melancholii je budoucnost zablokovaná. Thomas Fuchs mluví o desynchronizaci: svět běží, člověk stojí a mezera roste.</p>
+      <p>Řekové měli pro čas dvě slova. Chronos je čas hodin, kairos chvíle, která má váhu. Deprese bere kairos: dny plynou, ale nic se v nich nestane.</p>
+      <h3>Co můžu zkusit</h3>
+      <ul class="kroky">
+        <li><b>Stálý rytmus.</b> Vstávat a jít na světlo každé ráno ve stejnou dobu.</li>
+        <li><b>Malá budoucnost.</b> Jedna věc v příštích dnech, na kterou se můžu těšit. I malé očekávání může dát nejbližším dnům trochu tvaru.</li>
+        <li><b>Označit dny.</b> Jedna zapsaná věta denně, aby dny nesplývaly.</li>
+      </ul>
+      <h3>Kdo je mi blízko</h3>
+      <p class="otazka">„Zítra kafe? V sobotu výlet?“</p>
+      <p class="pozn">„Ztrácíš čas.“ I čas, který teď vypadá prázdně, může být součástí zotavování.</p>
+    </article>
+
+    <article data-nazev="Ztracená duše">
+      <h2>Ztracená duše</h2>
+      <p class="veta">Všechno je černobílé.</p>
+      <p class="perex">Dělám věci, které mě dřív oživovaly, a nic necítím.</p>
+      <h3>Zevnitř</h3>
+      <p>Dřív jsem žil, když jsem něco tvořil, většinou fotky. A při sportu. Nejvíc ale v dobrých chvílích s kamarády. Když to dělám dnes, je to černobílé. Nedokážu se do toho vcítit, dostat se do flow. Depresi už nedokážu vypnout, je přítomná skoro pořád.</p>
+      <p>Lidi vidí, že dál fotím, sportuju a chodím s kamarády. Nevidí, že u toho nic necítím.</p>
+      <h3>Co to je</h3>
+      <p class="klic">Kdo jsem, když nejsem, kým jsem býval?</p>
+      <p>Věci, které dřív oživovaly, jsou pořád tady a nic nedělají. Kdo dlouho není přítomný, přestane se poznávat.</p>
+      <p>V Červené knize Jung oslovuje svou duši a ptá se, kde je. Jeho zápisy zachycují dlouhý vnitřní dialog, ve kterém se snažil znovu navázat kontakt se svým prožíváním. Je to osobní a symbolický způsob práce, ne návod, který musí fungovat každému.</p>
+      <p>Anhedonie znamená sníženou schopnost prožívat zájem nebo potěšení. Výzkum rozlišuje například očekávání odměny a samotné prožití odměny; u některých lidí může být výrazněji narušená už motivace a očekávání (Treadway a Zald, 2011). Proto se někdy vyplatí zkusit činnost i bez předchozí chuti – ne jako záruku radosti, ale jako možnost, že se něco změní až během ní.</p>
+      <h3>Co můžu zkusit</h3>
+      <ul class="kroky">
+        <li><b>Dělat to i bez chuti.</b> Chuť nepřijde předem. Když přijde, tak až během.</li>
+        <li><b>Počítat malé radosti.</b> Deset procent místo sta. Sčítají se.</li>
+        <li><b>Mluvit se sebou.</b> Jung si zapsal „Má duše, kde jsi?“ a pak s ní roky mluvil. Tahle práce je pro mě podobný rozhovor.</li>
+      </ul>
+      <h3>Kdo je mi blízko</h3>
+      <p class="otazka">„Pojď se mnou fotit. Nemusí tě to bavit.“</p>
+      <p class="pozn">„Kde je ten starý ty?“ nepomůže.</p>
+    </article>
+
+    <article data-nazev="Sebevražda">
+      <h2>Sebevražda</h2>
+      <p class="veta">Chci konec bolesti, ne konec života.</p>
+      <p class="perex">Linka první psychické pomoci 116 123. Nonstop a zdarma.</p>
+      <h3>Zevnitř</h3>
+      <p>Pro mě jsou tyhle myšlenky známkou toho, jak moc jsem vyčerpaný a jak úzké se mi v tu chvíli zdají možnosti. Zároveň ve mně zůstává část, která chce žít a hledá cestu, jak bolest zvládnout. Nechci ale předpokládat, že to tak musí mít každý.</p>
+      <p>Linka první psychické pomoci 116 123 funguje nonstop a zdarma. Nemusíš čekat, až bude situace akutní – obrátit se na ni můžeš i ve chvíli, kdy si jen potřebuješ s někým promluvit.</p>
+      <p>Když je to nejhorší, drží mě představa, jak by se cítili moji rodiče. Zároveň v sobě pořád nacházím alespoň malou naději, že chci žít a že to chci zvládnout.</p>
+      <p>Kamarádi mi nabízejí, ať se ozvu, když budu chtít. Chápu proč. Jenže v tomhle stavu se ozvat nedokážu. Chtěl bych, aby se ozvali sami, i kdybych řekl, že nechci.</p>
+      <h3>Co to je</h3>
+      <p class="klic">Vyčerpání zúží vidění na dvě možnosti.</p>
+      <p>Suicidolog Edwin Shneidman označoval psychickou bolest za jeden z klíčových prvků sebevražedné krize. V takové chvíli se může výrazně zúžit vnímání možností: člověk má pocit, že existují jen dvě cesty, přestože ve skutečnosti mohou být dostupné i jiné. Mnoho lidí, kteří uvažují o sebevraždě, prožívá ambivalenci: část z nich chce zemřít, jiná část chce především, aby skončila nesnesitelná bolest. Nelze ale předpokládat, že to tak má každý, ani podle jedné věty odhadovat míru rizika.</p>
+      <p>Thomas Joiner ve své interpersonální teorii popisuje mimo jiné pocity, že člověk nikam nepatří a je druhým přítěží. Mohou být velmi přesvědčivé, ale v krizi nemusí odpovídat tomu, jak ho skutečně vnímají blízcí. Pocit sounáležitosti a dostupná podpora mohou hrát důležitou ochrannou roli.</p>
+      <p>Intenzita sebevražedných myšlenek se může v čase měnit. Někdy se krize zhorší rychle a člověk potřebuje okamžitou podporu. Nelze slíbit, že nejhorší chvíle samy odezní, ani spoléhat na to, že člověk riziko překoná bez pomoci. Důležité je nezůstávat na to sám, vytvořit bezpečnostní plán a zapojit odbornou pomoc.</p>
+      <h3>Co můžu zkusit</h3>
+      <ul class="kroky">
+        <li><b>Bezpečnostní plán.</b> Varovné signály, co pomáhá, komu zavolat a kam jít. Nejlépe sestavený s odborníkem.</li>
+        <li><b>Zachytit, co mě drží.</b> Lidé, vztahy, zvířata, plány i úplně malé věci. Ne jako povinnost žít, ale jako připomínku, že v krizi nemusím vidět celý obraz.</li>
+        <li><b>Zavolat dřív, než je to akutní.</b> 116 123 nonstop a zdarma. Při ohrožení života 155 nebo 112.</li>
+      </ul>
+      <h3>Kdo je mi blízko</h3>
+      <p class="otazka">nějak ublížil?“</p>
+      <p class="pozn">„Neblázni“ nepomůže. Stejně tak slib, že to nikomu neřeknu. Když jde o bezpečí, je důležitější přivolat pomoc než udržet tajemství.</p>
+    </article>
+
+    <article data-nazev="Empatie">
+      <h2>Empatie</h2>
+      <p class="veta">Vidím, jak je druhým. Jak je mně, neříkám.</p>
+      <p class="perex">Čtu lidi mezi řádky. O sobě mlčím, hlavně ze studu.</p>
+      <h3>Zevnitř</h3>
+      <p>Prostě to cítím. Čtu mezi řádky, řeč těla, výrazy, změny chování, vzorce. Mám přehled, kdo co dělá. Ale jak se cítím já a o co jde, to neříkám. Asi je chráním před sebou, ale hlavně je to stud.</p>
+      <p>Empatii k sobě mi vrací moje ex. Jenže se už moc vídat nemůžeme, ubližuju jí tím. A pak nezvládám ani její bolest a pohled na slabocha, i když ho ve skutečnosti nemá. Jen si ho domyslím.</p>
+      <p>Lidi vědí, že se na mě můžou obrátit. Nevědí, že já se na ně neobrátím.</p>
+      <h3>Co to je</h3>
+      <p class="klic">Dávat z prázdné nádoby vyčerpává.</p>
+      <p>Schopnost všímat si nálady v místnosti, napětí v hlase nebo drobných změn v chování může být užitečná. Sama o sobě ale nedokazuje vysokou emoční inteligenci. V depresi navíc můžeš vnímat i starost druhých a cítit vinu, že jim přiděláváš trápení. Pak je před sebou chráníš – často i ze studu.</p>
+      <p>Výzkumnice Tania Singerová a Olga Klimecká popisují rozdíl mezi empatickým strádáním a soucitem. Když bolest druhého prožívám jako vlastní zahlcení, může mě to vyčerpávat. Soucit naopak zahrnuje zájem o druhého a motivaci pomoct. Výzkum naznačuje, že se na těchto stavech podílejí částečně odlišné mozkové procesy.</p>
+      <p>Adler bral pocit sounáležitosti jako měřítko zdraví. Deprese ho přesměruje: místo „patřím k vám“ říká „nechci vás zatěžovat“.</p>
+      <h3>Co můžu zkusit</h3>
+      <ul class="kroky">
+        <li><b>Přidat sebe na seznam.</b> Péči, kterou dávám druhým, dát i sobě.</li>
+        <li><b>Cítit s druhými, nenést to za ně.</b> Soucit dobíjí, empatická úzkost vyčerpává.</li>
+        <li><b>Nechat se opečovávat.</b> Dovolit druhým, aby se starali. I to je pro ně dar.</li>
+      </ul>
+      <h3>Kdo je mi blízko</h3>
+      <p class="otazka">„A jak jsi na tom ty?“</p>
+      <p class="pozn">„Jsi moc citlivý“ nepomůže.</p>
+    </article>
+
+    <article data-nazev="Maska">
+      <h2>Maska</h2>
+      <p class="veta">Nosím ji už přede všemi.</p>
+      <p class="perex">Přizpůsobuju se a říkám, co je potřeba.</p>
+      <h3>Zevnitř</h3>
+      <p>Je to takový autopilot. Přizpůsobuju se okolí a říkám, co je potřeba. Nosím ji vlastně už přede všemi. Když ji sundám, je mi příšerně. Sundával jsem ji před svou ex, a to byl právě ten problém. Bohužel to schytala ona.</p>
+      <p>Kdo masku nikdy neviděl spadnout, neví, že nějaká je.</p>
+      <h3>Co to je</h3>
+      <p class="klic">Nosit ji vyčerpává. Sundat ji bolí.</p>
+      <p>Jung nazval společenskou tvář člověka personou. Je to určitý kompromis mezi tím, kým se cítím být, a tím, co ode mě očekává okolí. Sama o sobě není špatná – v různých situacích všichni ukazujeme různé stránky sebe. Problém může nastat, když s touto rolí úplně splyneme a ztratíme kontakt s tím, co prožíváme.</p>
+      <p>Erving Goffman popsal přední a zadní scénu. Na přední se hraje, na zadní odpočívá. V depresi zadní scéna mizí a energie, která zbyla, jde na předstírání.</p>
+      <p>Výzkum Grossa a Johna (2003) spojuje časté potlačování emocí s nižší pohodou a horší kvalitou vztahů. Další studie naznačují, že skrývání prožívání může ztěžovat získání podpory. Neznamená to, že každá společenská role vede k osamělosti – důležité je, jestli mám také bezpečný prostor, kde nemusím nic předstírat.</p>
+      <h3>Co můžu zkusit</h3>
+      <ul class="kroky">
+        <li><b>Jeden člověk bez masky.</b> Nemusí to být všichni. Stačí jeden člověk a jedno místo.</li>
+        <li><b>Částečná upřímnost.</b> „Dneska to není ono.“ Nemusím říct všechno.</li>
+        <li><b>Zadní scéna.</b> Chvíle během dne, kdy nemusím hrát nikomu.</li>
+      </ul>
+      <h3>Kdo je mi blízko</h3>
+      <p class="otazka">„U mě můžeš být klidně mimo.“</p>
+      <p class="pozn">„Vždyť ses celý večer smál“ nepomůže.</p>
+    </article>
+
+    <article data-nazev="Tělo">
+      <h2>Tělo</h2>
+      <p class="veta">Únava je všude.</p>
+      <p class="perex">Hlava, svaly, nohy, hrudník.</p>
+      <h3>Zevnitř</h3>
+      <p>Cítím ji v hlavě, ve svalech, v nohou, na hrudníku. Spím divně, někdy dost, někdy hodně málo. Jím nahodile, ale aspoň jedno velké jídlo denně. Pomáhá cvičení a pohyb, jenže dokopat se k nim je čím dál těžší. Nechci jít sportovat, abych nemusel být mezi blízkými a oni neviděli, jak mi to nejde. A je mi už všechno jedno, motivace žádná.</p>
+      <p>Navenek to může vypadat jako obyčejná únava. Nikdo ale nevidí, že ani po spánku nepřichází skutečný odpočinek.</p>
+      <h3>Co to je</h3>
+      <p class="klic">Tělo mluví pravdu, i když ústa říkají „v pohodě“.</p>
+      <p>Thomas Fuchs: v depresi se prožívané tělo, které nás nese do světa, mění v těžké tělo-věc. Člověk přestane tělem být a začne ho mít, jako těžký kufr.</p>
+      <p>Přetrénování má s depresí řadu společných příznaků: únavu, špatný spánek, ztrátu motivace a pokles výkonu (Meeusen, 2013). Výkon a nálada se ovlivňují oběma směry.</p>
+      <p>Pohyb může zmírňovat depresivní příznaky a jeho účinky podporují i novější souhrnné analýzy (Noetel a kol., 2024). Není ale náhradou odborné léčby a nefunguje u každého stejně. Ani pravidelný sport člověka před depresí automaticky nechrání.</p>
+      <h3>Co můžu zkusit</h3>
+      <ul class="kroky">
+        <li><b>Pohyb bez publika.</b> Procházka nebo trénink sám, kde nikdo nesleduje, jak mi to jde.</li>
+        <li><b>Hlídat, jestli trénink pomáhá, nebo trestá.</b> Deprese umí z pohybu udělat další místo, kde selhávám.</li>
+        <li><b>Spánek jako základ.</b> Nespavost a deprese se navzájem posilují.</li>
+      </ul>
+      <h3>Kdo je mi blízko</h3>
+      <p class="otazka">„Pojď se jen projít. Nic nemusíš.“</p>
+      <p class="pozn">„Zaber víc“ nepomůže.</p>
+    </article>
+
+    <article data-nazev="Osamělost">
+      <h2>Osamělost</h2>
+      <p class="veta">Jsem neviditelný.</p>
+      <p class="perex">Chtěl bych se otevřít kamarádům. Zatím to nejde.</p>
+      <h3>Zevnitř</h3>
+      <p>Cítím se sám pořád. Neviditelný, nepochopitelný. Je to takový ublížený stav, který fakt nechci, ale vychází z deprese.</p>
+      <p>Chtěl bych zavolat ex. Byla můj nejbližší člověk i po rozchodu. Ale už to nejde, nejdřív se musím dát dohromady. Rád bych se otevřel před kamarády a měl s nimi bližší vztah.</p>
+      <p>Zvenku to tak nevypadá. Mám kolem sebe lidi a nikdo by neřekl, že jsem sám.</p>
+      <h3>Co to je</h3>
+      <p class="klic">Mezi mnou a nimi je sklo.</p>
+      <p>John Cacioppo a další výzkumníci popisují osamělost jako subjektivní pocit, že nám chybí potřebné spojení s druhými. Proto ji neurčuje jen počet lidí kolem. Dlouhodobá osamělost může zvyšovat citlivost na možné odmítnutí, což někdy vede k dalšímu stahování.</p>
+      <p>Jung napsal, že osamělost vzniká, když člověk nemůže sdělit, co považuje za důležité. Lidé bez deprese tomu rozumí nejhůř: „Vždyť máš přátele.“</p>
+      <p>Irvin Yalom rozlišuje tři osamělosti: mezilidskou, vnitřní a existenciální. Mezi blízkými bolí ty dvě poslední: odpojení od sebe a vědomí, že nikdo nemůže být úplně uvnitř.</p>
+      <h3>Co můžu zkusit</h3>
+      <ul class="kroky">
+        <li><b>Hloubka místo šířky.</b> Jeden opravdový rozhovor místo deseti setkání.</li>
+        <li><b>Proťuknout sklo.</b> Sdílet něco důležitého, i malého.</li>
+        <li><b>Ověřit odmítnutí.</b> Všimnout si, kdy hlava čte odmítnutí tam, kde žádné není.</li>
+      </ul>
+      <h3>Kdo je mi blízko</h3>
+      <p class="otazka">„Ozvi se sám. I když řeknu, že nechci.“</p>
+      <p class="pozn">„Vždyť máš kolem sebe lidi“ nepomůže.</p>
+    </article>
+
+    <article data-nazev="Inteligence">
+      <h2>Inteligence</h2>
+      <p class="veta">Vidím vzorce a nemůžu s nimi nic udělat.</p>
+      <p class="perex">U sebe i u blízkých. Nejdou dokázat ani změnit.</p>
+      <h3>Zevnitř</h3>
+      <p>Mám pocit, že mám vysokou inteligenci, hlavně emoční, a v depresi mi to někdy dělá ještě větší bordel. Vidím opakující se vzorce u blízkých i u sebe. A nemůžu je vysvětlit, protože jsou to jen výplody mé hlavy.</p>
+      <p>Okolí vidí přemýšlivého člověka, který „moc přemýšlí“. Málokdo tuší, že chytrá hlava umí postavit i lepší argumenty proti sobě.</p>
+      <h3>Co to je</h3>
+      <p class="klic">Chytrá mysl staví lepší argumenty proti sobě.</p>
+      <p>Když mám sklon hodně analyzovat, může se z toho stát výkonnější motor na přemýšlení dokola. Hledám další souvislosti, rizika a důvody. Jenže pochopení samo o sobě nic nezmění: můžu přesně vědět, co by mi pomohlo, a přesto nedokázat začít.</p>
+      <p>Jung ve své typologii rozlišoval mimo jiné myšlení a cítění. Je to jeden z jeho teoretických rámců, ne ostré rozdělení lidí na dva typy. Psychoanalýza používá pojem intelektualizace: člověk o emocích mluví přesně a analyticky, ale samotnému prožitku se tím může vyhýbat.</p>
+      <p>Kazimierz Dąbrowski popsal takzvané zvýšené psychické excitability, které spojoval mimo jiné s některými nadanými lidmi. Jeho teorie pozitivní dezintegrace chápe krizi jako možný rozpad dosavadního uspořádání, z něhož někdy může vyrůst nové. Není to ale záruka růstu ani důkaz, že každá krize člověka posílí.</p>
+      <h3>Co můžu zkusit</h3>
+      <ul class="kroky">
+        <li><b>Ověřit vzorec nahlas.</b> Říct ho někomu, komu věřím. Vzorce často existují, deprese jim jen dává temnější barvu.</li>
+        <li><b>Zapsat ho jako hypotézu.</b> Pozorování, předpověď a jak bych ho ověřil.</li>
+        <li><b>Použít hlavu k něčemu.</b> Tahle práce je pokus použít ji k vysvětlování, ne k argumentům proti sobě.</li>
+      </ul>
+      <h3>Kdo je mi blízko</h3>
+      <p class="otazka">„Zní to logicky. A jak se u toho cítíš?“</p>
+      <p class="pozn">„Moc přemýšlíš“ nepomůže.</p>
+    </article>
+
+    <article data-nazev="Únik">
+      <h2>Únik</h2>
+      <p class="veta">Únik vypne kruh. Nezmění ho.</p>
+      <p class="perex">Látky, práce do noci, telefon. Cokoli, co na chvíli uleví.</p>
+      <h3>Zevnitř</h3>
+      <p>Únik je hra na tenkém ledě. Můžu se do něj propadnout. A zároveň se při něm můžou otevřít obzory a na chvíli vidím všechno s nadhledem, což je u deprese to nejdůležitější. Jenže kruh tím nezmizí.</p>
+      <p>Únik nemusí být jen látky. Práce do noci, telefon, trénink do vyčerpání. Zvenku to často vypadá jako píle nebo zábava.</p>
+      <h3>Co to je</h3>
+      <p class="klic">Nadhled jde zahlédnout. Udržet ho je jiná práce.</p>
+      <p>Podle hypotézy samoléčby, kterou rozvíjel psychiatr Edward Khantzian, mohou lidé sahat po návykových látkách ve snaze zvládnout konkrétní psychickou bolest nebo nepříjemné stavy. Únik tak může začínat jako pokus o úlevu. Problém je, že krátkodobé zklidnění může mít dlouhodobé následky a postupně se stát dalším zdrojem potíží.</p>
+      <p>Alkohol může krátkodobě otupit nepříjemné prožívání, ale zhoršuje kvalitu spánku a může depresivní potíže dále prohlubovat. Psilocybin se zkoumá jako možná součást léčby některých psychických obtíží, včetně deprese. Výsledky jsou zatím předmětem výzkumu a léčebné použití patří do kontrolovaného odborného prostředí – není to doporučení k samoléčbě.</p>
+      <p>V dopise Billu Wilsonovi, jednomu ze spoluzakladatelů Anonymních alkoholiků, Jung spojoval touhu po alkoholu s hledáním hlubšího duchovního prožitku. Objevuje se v něm slovní hříčka spiritus contra spiritum – duch proti alkoholu. Je to Jungova interpretace, ne vědecké vysvětlení závislosti.</p>
+      <h3>Co můžu zkusit</h3>
+      <ul class="kroky">
+        <li><b>Ptát se, co únik dává a co bere.</b> A s čím se z něj vracím.</li>
+        <li><b>Odnést si něco zpátky.</b> Nadhled bez zpracování vybledne. Pomůže zapsat si jednu větu o tom, co bylo vidět.</li>
+        <li><b>Hledat spojení.</b> Izolace únik posiluje. Lidi kolem ho oslabují.</li>
+      </ul>
+      <h3>Kdo je mi blízko</h3>
+      <p class="otazka">„Co ti to dává?“</p>
+      <p class="pozn">Kázání a zákazy nepomůžou. Únik pak jen přejde do skrytu.</p>
+    </article>
+
+    <article data-nazev="Smysl">
+      <h2>Smysl</h2>
+      <p class="veta">Opak závislosti není abstinence, ale smysl.</p>
+      <p class="perex">„Kdo má proč žít, snese téměř každé jak.“ (Viktor Frankl – často citovaná parafráze Nietzscheho myšlenky)</p>
+      <h3>Zevnitř</h3>
+      <p>Nemyslím tím velkou odpověď na otázku života. Spíš věc, kvůli které stojí za to vstát. Když dělám něco užitečného, líp přemýšlím a deprese jde stranou. Tahle práce je pro mě přesně taková věc.</p>
+      <p>Viktor Frankl popsal tři cesty ke smyslu: co člověk tvoří, co prožívá a s kým, a jaký postoj zaujme k tomu, co změnit nejde.</p>
+      <h3>Co to je</h3>
+      <p class="klic">Smysl se najde spíš děláním než přemýšlením.</p>
+      <p>Výzkum Michaela Stegera a dalších autorů nachází souvislost mezi prožívaným smyslem života a nižší mírou depresivních příznaků. Samotné hledání smyslu ale nemusí automaticky pomáhat – pokud se promění v nekonečné přemítání, může se podobat ruminaci.</p>
+      <p>Výzkum rozlišuje tři složky smyslu: soudržnost, účel a význam. Deprese může vzít jednu a nechat ostatní. Stojí za to vědět, která chybí.</p>
+      <p>Johann Hari popularizuje myšlenku, že závislost je třeba chápat také ve vztahu k odpojení a potřebě spojení. Bruce Alexander rozvíjel takzvanou dislokační teorii závislosti. Nejde o úplné vysvětlení všech závislostí, ale o důležitý pohled: vztahy, prostředí a pocit sounáležitosti hrají roli.</p>
+      <h3>Co můžu zkusit</h3>
+      <ul class="kroky">
+        <li><b>Tvořit.</b> Psaní, kresba, stavění. Tvorba dává zkušenosti tvar.</li>
+        <li><b>Přispět druhým.</b> Adler: smysl vzniká v tom, co člověk dá ostatním.</li>
+        <li><b>Hledat smysl v malém.</b> Smysl této chvíle, tohoto úkolu, tohoto člověka.</li>
+      </ul>
+      <h3>Kdo je mi blízko</h3>
+      <p class="otazka">„Tohle, co děláš, má smysl.“</p>
+      <p class="pozn">„Najdi si nějaký smysl“ nepomůže. Na povel se nenajde.</p>
+    </article>
+</div>
+
+<script src="assets/js/room.js"></script>
+</body>
+</html>

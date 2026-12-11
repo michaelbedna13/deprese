@@ -1,0 +1,245 @@
+/* ---------------------------------------------------------------
+   Deprese
+   Jedna myšlenka: v Thunderu je tloušťka zároveň stlačení.
+   Lehký řez je vzdušný a široký, těžký je sevřený a černý.
+   Stránka podle toho sílí: hlavička je lehká, příznaky a mýty
+   jsou nejtěžší místo, a pak to povolí. Blok s pomocí je jediná
+   světlá plocha na celém webu.
+   --------------------------------------------------------------- */
+
+:root {
+  --bg: #0a100c;
+  --bg-deep: #050806;
+  --text: #e4e7dd;
+  --dim: #94a296;
+  --rule: rgba(228, 231, 221, .13);
+  --warm: #efe9c4;
+  --warm-ink: #0a1109;
+
+  --measure: 66ch;
+  --gutter: clamp(1.25rem, 5vw, 6rem);
+  --shell: 82rem;
+}
+
+* { box-sizing: border-box; }
+
+html {
+  -webkit-text-size-adjust: 100%;
+  background: var(--bg-deep);
+  scrollbar-color: #2b3a2e var(--bg);
+}
+
+body {
+  margin: 0;
+  background: linear-gradient(180deg, var(--bg) 0%, var(--bg) 42%, var(--bg-deep) 100%);
+  color: var(--text);
+  font-family: var(--font-text);
+  font-size: clamp(1rem, .95rem + .22vw, 1.0625rem);
+  line-height: 1.62;
+  caret-color: var(--warm);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+::selection { background: var(--warm); color: var(--warm-ink); }
+
+p { margin: 0 0 1em; max-width: var(--measure); }
+p:last-child { margin-bottom: 0; }
+a { color: inherit; text-underline-offset: .22em; text-decoration-thickness: 1px; }
+:focus-visible { outline: 2px solid var(--warm); outline-offset: 4px; border-radius: 1px; }
+
+.shell { max-width: var(--shell); margin-inline: auto; padding-inline: var(--gutter); }
+
+/* --- hlavička --------------------------------------------------- */
+
+.top {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .75rem 2.5rem;
+  align-items: baseline;
+  justify-content: space-between;
+  padding-block: 1.75rem 0;
+}
+.top nav { display: flex; flex-wrap: wrap; gap: 1.5rem; font-size: .9375rem; }
+.top nav a { text-decoration: none; color: var(--dim); transition: color .18s ease-out; }
+.top nav a:hover { color: var(--text); }
+.top nav a:last-child { color: var(--text); }
+@media (max-width: 40rem) {
+  .top nav a:not(:last-child) { display: none; }
+}
+.sitemark {
+  font-family: var(--font-display);
+  font-variation-settings: "CNTR" 0, "ital" 0;
+  font-weight: 900;
+  font-size: 1.375rem;
+  line-height: 1;
+}
+
+/* --- hero -------------------------------------------------------- */
+
+.hero { padding-block: clamp(3.5rem, 11vw, 9rem) clamp(3rem, 7vw, 6rem); }
+
+.hero h1 {
+  margin: 0 0 clamp(2.25rem, 5vw, 4rem);
+  font-size: clamp(4rem, 16.5vw, 15rem);
+  line-height: .79;
+  letter-spacing: -.008em;
+}
+.hero h1 span { display: block; }
+.hero .light { font-weight: 200; color: var(--dim); }
+.hero .heavy { font-weight: 900; }
+
+.hero .lede {
+  font-size: clamp(1.1875rem, 1.05rem + .7vw, 1.625rem);
+  line-height: 1.4;
+  max-width: 24em;
+  margin: 0;
+}
+
+/* jediný pohyb na stránce: text je od začátku vidět, jen se usadí
+   do své váhy. Přesně to, co stránka říká. */
+@media (prefers-reduced-motion: no-preference) {
+  .hero .light { animation: settle-light 1100ms cubic-bezier(.16, 1, .3, 1) both; }
+  .hero .heavy { animation: settle-heavy 1500ms cubic-bezier(.16, 1, .3, 1) both; }
+}
+@keyframes settle-light {
+  from { font-variation-settings: "CNTR" 100, "ital" 0; font-weight: 400; }
+  to   { font-variation-settings: "CNTR" 0, "ital" 0; font-weight: 200; }
+}
+@keyframes settle-heavy {
+  from { font-weight: 150; }
+  to   { font-weight: 900; }
+}
+/* --- obecné sekce ------------------------------------------------- */
+
+section { padding-block: clamp(3.5rem, 8vw, 7rem) clamp(2.5rem, 6vw, 5rem); scroll-margin-top: 1.5rem; }
+.lined { border-top: 1px solid var(--rule); }
+
+h2 {
+  margin: 0 0 clamp(1.75rem, 4vw, 3rem);
+  font-size: clamp(2.75rem, 8vw, 6.5rem);
+  line-height: .86;
+  letter-spacing: -.01em;
+}
+.w-mid { font-weight: 800; }
+.w-max { font-weight: 900; }
+.w-low { font-weight: 300; }
+
+.intro {
+  font-size: clamp(1.0625rem, 1rem + .35vw, 1.25rem);
+  max-width: 46ch;
+  color: var(--text);
+}
+
+/* --- příznaky: tři sevřené sloupce --------------------------------- */
+
+.cols {
+  margin-top: clamp(2.5rem, 6vw, 4.5rem);
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(1.75rem, 4vw, 3.5rem);
+}
+@media (max-width: 60rem) { .cols { grid-template-columns: 1fr; gap: 2.25rem; } }
+
+.col h3 {
+  font-family: var(--font-display);
+  font-variation-settings: "CNTR" 0, "ital" 0;
+  font-weight: 700;
+  font-size: clamp(1.75rem, 3vw, 2.375rem);
+  line-height: 1;
+  margin: 0 0 1.25rem;
+  padding-bottom: .875rem;
+  border-bottom: 1px solid var(--rule);
+}
+.col ul { margin: 0; padding: 0; list-style: none; }
+.col li { padding: .45rem 0; line-height: 1.45; }
+.col li + li { border-top: 1px solid rgba(228, 231, 221, .06); }
+
+.after-cols {
+  margin-top: clamp(2.5rem, 5vw, 3.5rem);
+  max-width: 54ch;
+}
+
+/* --- mýty: věta zní nahlas, odpověď je klidná ---------------------- */
+
+.myth {
+  padding-block: clamp(2rem, 4.5vw, 3.25rem);
+  border-top: 1px solid var(--rule);
+  display: grid;
+  grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+  gap: clamp(1rem, 4vw, 4rem);
+  align-items: start;
+}
+@media (max-width: 60rem) { .myth { grid-template-columns: 1fr; } }
+.myth q {
+  display: block;
+  font-family: var(--font-display);
+  font-variation-settings: "CNTR" 100, "ital" 0;
+  font-weight: 300;
+  font-size: clamp(1.875rem, 5.5vw, 4rem);
+  line-height: 1;
+  letter-spacing: -.005em;
+  color: var(--text);
+  max-width: 18em;
+}
+.myth p {
+  margin: 0;
+  max-width: 48ch;
+}
+@media (max-width: 60rem) { .myth p { margin-top: 1.125rem; } }
+
+/* --- kam jít: povolení, jeden klidný sloupec ------------------------ */
+
+.calm { max-width: var(--measure); }
+.calm p { max-width: none; margin-bottom: 1.35em; }
+.calm p:last-child { margin-bottom: 0; }
+
+/* --- pomoc: jediná světlá plocha ------------------------------------ */
+
+.help {
+  background: var(--warm);
+  color: var(--warm-ink);
+  padding-block: clamp(3.5rem, 8vw, 7rem);
+}
+.help h2 { font-weight: 400; margin-bottom: 1rem; }
+.help .intro { color: var(--warm-ink); max-width: 40ch; }
+.help a { color: var(--warm-ink); }
+.help :focus-visible { outline-color: var(--warm-ink); }
+.help ::selection { background: var(--warm-ink); color: var(--warm); }
+
+.lines { margin-top: clamp(2.5rem, 5vw, 4rem); }
+.line {
+  padding: 1.5rem 0;
+  border-top: 1px solid rgba(10, 17, 9, .2);
+  display: grid;
+  grid-template-columns: minmax(0, 14rem) minmax(0, 1fr);
+  gap: clamp(.5rem, 4vw, 3rem);
+  align-items: baseline;
+}
+@media (max-width: 52rem) { .line { grid-template-columns: 1fr; gap: .25rem; } }
+.line .num {
+  font-family: var(--font-display);
+  font-variation-settings: "CNTR" 0, "ital" 0;
+  font-weight: 800;
+  font-size: clamp(2.5rem, 6vw, 4rem);
+  line-height: .9;
+  text-decoration: none;
+  display: inline-block;
+  transition: opacity .18s ease-out;
+}
+.line .num:hover { text-decoration: underline; text-decoration-thickness: 2px; }
+.line p { margin: 0; max-width: 46ch; }
+.line strong { font-weight: 600; }
+.help .closing { margin-top: clamp(2.5rem, 5vw, 3.5rem); max-width: 50ch; }
+
+/* --- pata ------------------------------------------------------------ */
+
+footer {
+  background: var(--bg-deep);
+  border-top: 1px solid var(--rule);
+  padding-block: 3rem 4.5rem;
+  color: var(--dim);
+  font-size: .875rem;
+}
+footer p { max-width: 54ch; }
+footer a { color: var(--text); }
