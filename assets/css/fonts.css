@@ -1,0 +1,47 @@
+/* ---------------------------------------------------------------
+   Thunder (Rajesh Rajput) pro nadpisy a nápisy v místnosti.
+   Jeden proměnný soubor, 44 kB, nahrazuje všech 36 statických řezů.
+     wght  100–900   běžné font-weight
+     CNTR    0–100   nízký až vysoký kontrast (v balíku řezy LC a HC)
+     ital     0–14   sklon ve stupních, řídí se --thunder-slant,
+                     protože font-style: italic by dalo jen ital=1
+   Licence: assets/fonts/originals/THUNDER-License.pdf
+
+   Instrument Sans pro běžný text, rozdělený na latin a latin-ext,
+   takže diakritika se stahuje zvlášť a jen když je potřeba.
+   --------------------------------------------------------------- */
+
+@font-face {
+  font-family: "Thunder";
+  src: url("../fonts/Thunder-VF.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: block;
+}
+
+@font-face {
+  font-family: "Instrument Sans";
+  src: url("../fonts/InstrumentSans-VF-latin.woff2") format("woff2");
+  font-weight: 400 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Instrument Sans";
+  src: url("../fonts/InstrumentSans-VF-latin-ext.woff2") format("woff2");
+  font-weight: 400 700;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF,
+                 U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF,
+                 U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+:root {
+  --font-display: "Thunder", "Arial Narrow", sans-serif;
+  --font-text: "Instrument Sans", system-ui, sans-serif;
+
+  --thunder-cntr: 0;
+  --thunder-slant: 0;
+}

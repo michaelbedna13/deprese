@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Začarovaný kruh</title>
+<meta name="description" content="Třináct témat o depresi, rozestavěných v kruhu. Chodí se k nim ve tmě.">
+<meta name="theme-color" content="#080d09">
+<link rel="preload" as="font" type="font/woff2" href="assets/fonts/Thunder-VF.woff2" crossorigin>
+<link rel="stylesheet" href="assets/css/fonts.css">
+<link rel="stylesheet" href="assets/css/room.css">
+</head>
+<body>
+
+<header class="bar">
+  <span class="sitemark">Začarovaný kruh</span>
+  <button class="pomoc-odkaz" type="button" data-otevri-pomoc>Pomoc teď</button>
+</header>
+
+<div class="room" id="room">
+  <div class="stage" id="stage">
+    <div class="floor" aria-hidden="true"></div>
+    <div class="ring" role="group" aria-label="Třináct témat v kruhu">
+      <button class="plate is-prazdna" type="button" data-i="0" style="--i: 0" aria-label="Téma 01">
+        <span class="nazev">Téma 01</span>
+      </button>
+      <button class="plate is-prazdna" type="button" data-i="1" style="--i: 1" aria-label="Téma 02">
+        <span class="nazev">Téma 02</span>
+      </button>
+      <button class="plate is-prazdna" type="button" data-i="2" style="--i: 2" aria-label="Téma 03">
+        <span class="nazev">Téma 03</span>
+      </button>
+      <button class="plate is-prazdna" type="button" data-i="3" style="--i: 3" aria-label="Téma 04">
+        <span class="nazev">Téma 04</span>
+      </button>
+      <button class="plate is-prazdna" type="button" data-i="4" style="--i: 4" aria-label="Téma 05">
+        <span class="nazev">Téma 05</span>
+      </button>
+      <button class="plate is-prazdna" type="button" data-i="5" style="--i: 5" aria-label="Téma 06">
+        <span class="nazev">Téma 06</span>
+      </button>
+      <button class="plate is-prazdna" type="button" data-i="6" style="--i: 6" aria-label="Téma 07">
+        <span class="nazev">Téma 07</span>
+      </button>
+      <button class="plate is-prazdna" type="button" data-i="7" style="--i: 7" aria-label="Téma 08">
+        <span class="nazev">Téma 08</span>
+      </button>
+      <button class="plate is-prazdna" type="button" data-i="8" style="--i: 8" aria-label="Téma 09">
+        <span class="nazev">Téma 09</span>
+      </button>
+      <button class="plate is-prazdna" type="button" data-i="9" style="--i: 9" aria-label="Téma 10">
+        <span class="nazev">Téma 10</span>
+      </button>
+      <button class="plate is-prazdna" type="button" data-i="10" style="--i: 10" aria-label="Téma 11">
+        <span class="nazev">Téma 11</span>
+      </button>
+      <button class="plate is-prazdna" type="button" data-i="11" style="--i: 11" aria-label="Téma 12">
+        <span class="nazev">Téma 12</span>
+      </button>
+      <button class="plate is-prazdna" type="button" data-i="12" style="--i: 12" aria-label="Téma 13">
+        <span class="nazev">Téma 13</span>
+      </button>
+    </div>
+  </div>
+  <div class="spot" aria-hidden="true"></div>
+</div>
+
+<div class="hud">
+  <button class="vstup" type="button" data-otevri-seznam>Seznam témat</button>
+  <span class="pozice" id="pozice">01 / 13</span>
+</div>
+
+<noscript>
+  <p style="padding:6rem 1.5rem 2rem">Místnost potřebuje JavaScript. Témata jsou dostupná i tak, jako seznam tlačítek výš.</p>
+</noscript>
+
+<dialog class="karta" id="karta">
+  <button class="karta-zavrit" type="button" data-zavri>Zavřít</button>
+  <div class="karta-telo" id="karta-telo"></div>
+</dialog>
+
+<dialog class="karta pomoc" id="pomoc">
+  <button class="karta-zavrit" type="button" data-zavri>Zavřít</button>
+  <div class="karta-telo">
+    <h2>Potřebuješ mluvit hned teď</h2>
+    <p>Linky jsou zdarma, anonymní a nonstop. Nemusíš mít rozmyšlené, co řekneš.</p>
+    <div class="linka">
+      <a class="cislo" href="tel:116123">116 123</a>
+      <p><strong>Linka první psychické pomoci.</strong> Pro dospělé. Chat běží ve všední dny od 13 do 18 hodin, o víkendech a svátcích od 8 do 13 hodin.</p>
+    </div>
+    <div class="linka">
+      <a class="cislo" href="tel:116111">116 111</a>
+      <p><strong>Linka bezpečí.</strong> Pro děti a studenty do 26 let.</p>
+    </div>
+    <div class="linka">
+      <a class="cislo" href="tel:112">112</a>
+      <p><strong>Tísňová linka.</strong> Když jde o bezprostřední ohrožení života, vlastního nebo cizího.</p>
+    </div>
+  </div>
+</dialog>
+
+<dialog class="karta seznam" id="seznam">
+  <button class="karta-zavrit" type="button" data-zavri>Zavřít</button>
+  <div class="karta-telo">
+    <h2>Témata</h2>
+    <ol>
+          <li><button type="button" data-jdi="0"><span class="n">01</span><span>Téma 01</span></button></li>
+          <li><button type="button" data-jdi="1"><span class="n">02</span><span>Téma 02</span></button></li>
+          <li><button type="button" data-jdi="2"><span class="n">03</span><span>Téma 03</span></button></li>
+          <li><button type="button" data-jdi="3"><span class="n">04</span><span>Téma 04</span></button></li>
+          <li><button type="button" data-jdi="4"><span class="n">05</span><span>Téma 05</span></button></li>
+          <li><button type="button" data-jdi="5"><span class="n">06</span><span>Téma 06</span></button></li>
+          <li><button type="button" data-jdi="6"><span class="n">07</span><span>Téma 07</span></button></li>
+          <li><button type="button" data-jdi="7"><span class="n">08</span><span>Téma 08</span></button></li>
+          <li><button type="button" data-jdi="8"><span class="n">09</span><span>Téma 09</span></button></li>
+          <li><button type="button" data-jdi="9"><span class="n">10</span><span>Téma 10</span></button></li>
+          <li><button type="button" data-jdi="10"><span class="n">11</span><span>Téma 11</span></button></li>
+          <li><button type="button" data-jdi="11"><span class="n">12</span><span>Téma 12</span></button></li>
+          <li><button type="button" data-jdi="12"><span class="n">13</span><span>Téma 13</span></button></li>
+    </ol>
+  </div>
+</dialog>
+
+<!-- Obsah karet. Jeden článek na téma, název se bere z data-nazev. -->
+<div class="skryto" id="obsah">
+    <article id="t1" data-nazev="Téma 01">
+      <p class="prazdno">Sem přijde text 1. tématu.</p>
+    </article>
+    <article id="t2" data-nazev="Téma 02">
+      <p class="prazdno">Sem přijde text 2. tématu.</p>
+    </article>
+    <article id="t3" data-nazev="Téma 03">
+      <p class="prazdno">Sem přijde text 3. tématu.</p>
+    </article>
+    <article id="t4" data-nazev="Téma 04">
+      <p class="prazdno">Sem přijde text 4. tématu.</p>
+    </article>
+    <article id="t5" data-nazev="Téma 05">
+      <p class="prazdno">Sem přijde text 5. tématu.</p>
+    </article>
+    <article id="t6" data-nazev="Téma 06">
+      <p class="prazdno">Sem přijde text 6. tématu.</p>
+    </article>
+    <article id="t7" data-nazev="Téma 07">
+      <p class="prazdno">Sem přijde text 7. tématu.</p>
+    </article>
+    <article id="t8" data-nazev="Téma 08">
+      <p class="prazdno">Sem přijde text 8. tématu.</p>
+    </article>
+    <article id="t9" data-nazev="Téma 09">
+      <p class="prazdno">Sem přijde text 9. tématu.</p>
+    </article>
+    <article id="t10" data-nazev="Téma 10">
+      <p class="prazdno">Sem přijde text 10. tématu.</p>
+    </article>
+    <article id="t11" data-nazev="Téma 11">
+      <p class="prazdno">Sem přijde text 11. tématu.</p>
+    </article>
+    <article id="t12" data-nazev="Téma 12">
+      <p class="prazdno">Sem přijde text 12. tématu.</p>
+    </article>
+    <article id="t13" data-nazev="Téma 13">
+      <p class="prazdno">Sem přijde text 13. tématu.</p>
+    </article>
+</div>
+
+<script src="assets/js/room.js"></script>
+</body>
+</html>
