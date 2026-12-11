@@ -172,17 +172,20 @@ a { color: inherit; text-underline-offset: .22em; }
   font-size: 1.375rem;
   line-height: 1;
 }
-.pomoc-odkaz {
+.hud-vlevo { display: flex; flex-wrap: wrap; gap: 1.25rem; pointer-events: auto; }
+.odkaz {
   font: inherit;
   font-size: .9375rem;
-  color: var(--warm);
+  color: var(--text);
   background: none;
-  border: 1px solid rgba(239, 233, 196, .35);
+  border: 1px solid var(--rule);
   padding: .4rem .85rem;
   cursor: pointer;
-  transition: background-color .18s ease-out, color .18s ease-out;
+  transition: background-color .18s ease-out, color .18s ease-out, border-color .18s ease-out;
 }
-.pomoc-odkaz:hover { background: var(--warm); color: var(--warm-ink); }
+.odkaz:hover { border-color: rgba(228, 231, 221, .45); }
+.odkaz-pomoc { color: var(--warm); border-color: rgba(239, 233, 196, .35); }
+.odkaz-pomoc:hover { background: var(--warm); color: var(--warm-ink); border-color: var(--warm); }
 
 .hud {
   position: fixed;
@@ -214,7 +217,7 @@ a { color: inherit; text-underline-offset: .22em; }
 /* --- karta tématu --------------------------------------------------- */
 
 dialog.karta {
-  width: min(52rem, calc(100vw - 2 * var(--gutter)));
+  width: min(46rem, calc(100vw - 2 * var(--gutter)));
   max-height: calc(100vh - 2 * var(--gutter));
   margin: auto;
   padding: 0;
@@ -243,12 +246,55 @@ dialog.karta::backdrop { background: rgba(3, 5, 4, .82); }
   line-height: 1;
   margin: 2.25rem 0 1rem;
 }
-.karta p { margin: 0 0 1em; max-width: 64ch; }
+.karta p { margin: 0 0 1em; max-width: 36em; }
 .karta p:last-child { margin-bottom: 0; }
-.karta ul { margin: 0 0 1em; padding: 0; list-style: none; max-width: 64ch; }
+.karta ul { margin: 0 0 1em; padding: 0; list-style: none; max-width: 36em; }
 .karta li { padding: .4rem 0; border-top: 1px solid rgba(228, 231, 221, .07); }
 .karta li:first-child { border-top: 0; }
-.karta .prazdno { color: var(--dim); max-width: 44ch; }
+.karta .veta {
+  font-family: var(--font-display);
+  font-variation-settings: "CNTR" 100, "ital" 0;
+  font-weight: 300;
+  font-size: clamp(1.625rem, 4vw, 2.75rem);
+  line-height: 1.02;
+  letter-spacing: -.005em;
+  max-width: 17em;
+  margin: 0 0 1.25rem;
+}
+.karta .perex { font-size: 1.125rem; max-width: 26em; color: var(--dim); }
+.karta .klic {
+  font-size: clamp(1.0625rem, 1rem + .4vw, 1.25rem);
+  font-weight: 500;
+  max-width: 30em;
+  margin-bottom: 1.4em;
+}
+.karta .kroky li { padding: .85rem 0; }
+.karta .kroky b { font-weight: 600; }
+.karta .otazka {
+  font-family: var(--font-display);
+  font-variation-settings: "CNTR" 0, "ital" 0;
+  font-weight: 500;
+  font-size: clamp(1.5rem, 3.4vw, 2.25rem);
+  line-height: 1.05;
+  max-width: 20em;
+  margin-bottom: .75rem;
+}
+.karta .pozn { color: var(--dim); max-width: 34em; }
+
+/* číslo na kartě s pomocí */
+.pomoc .cislo {
+  display: inline-block;
+  font-family: var(--font-display);
+  font-variation-settings: "CNTR" 0, "ital" 0;
+  font-weight: 800;
+  font-size: clamp(4rem, 14vw, 9rem);
+  line-height: .85;
+  letter-spacing: .01em;
+  text-decoration: none;
+  margin: .5rem 0 1.5rem;
+}
+.pomoc .cislo:hover { text-decoration: underline; text-decoration-thickness: 3px; }
+.pomoc p { max-width: 30em; }
 
 .karta-zavrit {
   position: sticky;
@@ -270,25 +316,6 @@ dialog.karta::backdrop { background: rgba(3, 5, 4, .82); }
 dialog.pomoc { background: var(--warm); color: var(--warm-ink); border-color: var(--warm); }
 dialog.pomoc ::selection { background: var(--warm-ink); color: var(--warm); }
 .pomoc h2 { font-weight: 400; }
-.pomoc .linka {
-  display: grid;
-  grid-template-columns: minmax(0, 11rem) minmax(0, 1fr);
-  gap: .5rem clamp(1rem, 3vw, 2.5rem);
-  align-items: baseline;
-  padding: 1.25rem 0;
-  border-top: 1px solid rgba(10, 17, 9, .2);
-}
-@media (max-width: 40rem) { .pomoc .linka { grid-template-columns: 1fr; gap: .2rem; } }
-.pomoc .cislo {
-  font-family: var(--font-display);
-  font-variation-settings: "CNTR" 0, "ital" 0;
-  font-weight: 800;
-  font-size: clamp(2.25rem, 5vw, 3.25rem);
-  line-height: .9;
-  text-decoration: none;
-}
-.pomoc .cislo:hover { text-decoration: underline; text-decoration-thickness: 2px; }
-.pomoc .linka p { margin: 0; }
 .pomoc .karta-zavrit { background: var(--warm); color: var(--warm-ink); border-color: rgba(10, 17, 9, .25); }
 .pomoc :focus-visible { outline-color: var(--warm-ink); }
 
@@ -296,7 +323,7 @@ dialog.pomoc ::selection { background: var(--warm-ink); color: var(--warm); }
 
 dialog.seznam ol { margin: 0; padding: 0; list-style: none; counter-reset: t; }
 dialog.seznam li { border-top: 1px solid var(--rule); }
-dialog.seznam button {
+dialog.seznam li button {
   width: 100%;
   display: flex;
   gap: 1.25rem;
@@ -309,11 +336,50 @@ dialog.seznam button {
   padding: .9rem 0;
   cursor: pointer;
 }
-dialog.seznam button:hover { color: var(--warm); }
+dialog.seznam li button:hover { color: var(--warm); }
 dialog.seznam .n { color: var(--dim); font-variant-numeric: tabular-nums; min-width: 2ch; }
+dialog.seznam .nazev-radku {
+  font-family: var(--font-display);
+  font-variation-settings: "CNTR" 0, "ital" 0;
+  font-weight: 600;
+  font-size: 1.5rem;
+  line-height: 1;
+}
 
 @media (prefers-reduced-motion: reduce) {
   .plate { transition: none; }
 }
 
 .skryto { display: none; }
+
+/* Bez JavaScriptu se místnost neotočí, obsah ale zůstane čitelný. */
+.obsah {
+  position: relative;
+  z-index: 4;
+  max-width: 46rem;
+  margin: 0 auto;
+  padding: 7rem var(--gutter) 6rem;
+  background: var(--bg-deep);
+}
+.obsah[hidden] { display: none; }
+.obsah article + article { margin-top: 5rem; border-top: 1px solid var(--rule); padding-top: 3rem; }
+.obsah h2 {
+  font-family: var(--font-display);
+  font-variation-settings: "CNTR" 0, "ital" 0;
+  font-weight: 800;
+  font-size: clamp(2.25rem, 6vw, 4rem);
+  line-height: .9;
+  margin: 0 0 1.25rem;
+}
+.obsah h3 {
+  font-family: var(--font-display);
+  font-variation-settings: "CNTR" 0, "ital" 0;
+  font-weight: 700;
+  font-size: 1.75rem;
+  line-height: 1;
+  margin: 2.25rem 0 1rem;
+}
+.obsah p { max-width: 36em; margin: 0 0 1em; }
+.obsah ul { padding: 0; list-style: none; max-width: 36em; }
+.obsah li { padding: .5rem 0; border-top: 1px solid rgba(228, 231, 221, .07); }
+body:has(.obsah:not([hidden])) { overflow: auto; }
